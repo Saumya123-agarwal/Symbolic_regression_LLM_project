@@ -1,4 +1,4 @@
-include "math_library.dfy"
+include "../math_library.dfy"
 
 method agent_PO19(beta: real, omega02: real, v: real, x: real) returns (r: real)
     requires omega02 >= 0.0

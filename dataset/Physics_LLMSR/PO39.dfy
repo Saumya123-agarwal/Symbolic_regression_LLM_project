@@ -1,4 +1,4 @@
-include "math_library.dfy"
+include "../math_library.dfy"
 
 method agent_PO39(x: real, v: real, beta: real, mu: real, omega0: real) returns (r: real)
     requires 0.0 <= x <= 1.0

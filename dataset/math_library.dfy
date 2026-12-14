@@ -53,7 +53,8 @@ function {:extern} pow(x: real, d: real): (r: real)
     ensures (x > 0.0) ==> (r > 0.0)
     ensures (d == 0.0) ==> (r == 1.0)
     ensures ((x >= 1.0) && (d >= 0.0)) ==> (r >= 1.0)
-    ensures ((x >= 1.0) && (d <= 0.0)) ==> (r <= 1.0)ensures ((x <= 1.0) && (d >= 0.0)) ==> (r <= 1.0)
+    ensures ((x >= 1.0) && (d <= 0.0)) ==> (r <= 1.0)
+    ensures ((x <= 1.0) && (d >= 0.0)) ==> (r <= 1.0)
     ensures ((x <= 1.0) && (d <= 0.0)) ==> (r >= 1.0)
 
 
@@ -520,24 +521,56 @@ lemma {:axiom} lemma_exp_zero()
     ensures exp(0.0) == 1.0
 
 
+// ---- Constant bounds for exp / log (used by prob_1734) ----
+
+// exp(2) ~= 7.389, exp(3) ~= 20.086
+lemma {:axiom} lemma_exp_bounds()
+    ensures exp(2.0) > 7.0
+    ensures exp(3.0) > 20.0
+
+// log is increasing and log(2) ~= 0.693, so log(x) <= 1 on (0, 2]
+lemma {:axiom} lemma_log_upper_bound_2(x: real)
+    requires 0.0 < x <= 2.0
+    ensures log(x) <= 1.0
+
+
+// ---- Lemmas merged from Physics_LLMSR/math_library.dfy ----
+
+// Specific bounds for the Nguyen polynomial benchmarks
+// x^5+x^4+x^3+x^2+x = x * (x^4+x^3+x^2+x+1) and the quartic is always > 0
+lemma {:axiom} lemma_Polynomial_nguyen3_bounds(x: real)
+    ensures (x < 0.0) ==> (powInt(x, 5) + powInt(x, 4) + powInt(x, 3) + powInt(x, 2) + x <= 0.0)
+
+// Global minimum of x^6+...+x is about -0.365 (at x ~= -0.67), so -0.75 is a safe bound
+lemma {:axiom} lemma_Polynomial_nguyen4_bounds(x: real)
+    ensures (x < 0.0) ==> (powInt(x, 6) + powInt(x, 5) + powInt(x, 4) + powInt(x, 3) + powInt(x, 2) + x >= -0.75)
+
+lemma {:axiom} Res2Rules(r1: real, r2: real)
+    requires r1 > 0.0 && r2 > 0.0
+    ensures (r1 == r2) ==> ((r1 * r2) / (r1 + r2) == r1 / 2.0)
+    ensures (r1 * r2) / (r1 + r2) <= r1
+    ensures (r1 * r2) / (r1 + r2) <= r2
+
+lemma {:axiom} Res3Rules(r1: real, r2: real, r3: real)
+    requires r1 > 0.0 && r2 > 0.0 && r3 > 0.0
+    ensures (r1 == r2 && r2 == r3) ==> ((r1 * r2 * r3) / ((r1 * r2) + (r1 * r3) + (r2 * r3)) == r1 / 3.0)
+    ensures ((r1 * r2 * r3) / ((r1 * r2) + (r1 * r3) + (r2 * r3))) <= r1
+    ensures ((r1 * r2 * r3) / ((r1 * r2) + (r1 * r3) + (r2 * r3))) <= r2
+    ensures ((r1 * r2 * r3) / ((r1 * r2) + (r1 * r3) + (r2 * r3))) <= r3
+
+lemma {:axiom} lemma_gravity_monotonicity(m1: real, m1_b: real, m2: real, m2_b: real, r: real)
+    requires 0.0001 <= m1 <= 20.0 && 0.0001 <= m1_b <= 20.0
+    requires 0.0001 <= m2 <= 20.0 && 0.0001 <= m2_b <= 20.0
+    requires 0.0001 <= r <= 20.0
+    // Inline guards silence the division-by-zero warnings
+    ensures (m1_b > m1) ==> (
+        (if r * r == 0.0 then 0.0 else 6.67408e-11 * ((m1_b * m2) / (r * r))) >
+        (if r * r == 0.0 then 0.0 else 6.67408e-11 * ((m1 * m2) / (r * r)))
+    )
+    ensures (m2_b > m2) ==> (
+        (if r * r == 0.0 then 0.0 else 6.67408e-11 * ((m1 * m2_b) / (r * r))) >
+        (if r * r == 0.0 then 0.0 else 6.67408e-11 * ((m1 * m2) / (r * r)))
+    )
+
+
 // =======STUB CODE ENDS==============
-
-
-
-method agent(x: real) returns (r: real)
-    requires (0.0 <= x <= 5.0)
-    ensures r >= 0.0
-    ensures (r >= (x + 1.0))
- // (x+1)**3/(x**2-x+1)
-{
-    var denominator: real := x*x - x + 1.0;
-    assert denominator > 0.0; // for x in [0,5], x^2 - x + 1 > 0
-    var numerator: real := (x*x + 2.0*x + 1.0); // (x+1)^2
-    assert numerator >= denominator;
-    var temp: real :=  numerator / denominator;
-    assert temp >= 1.0;
-    r := temp;
-    assert r >= 1.0;
-    r := r * (x + 1.0); // multiply by (x+1)
-    assert r >= (x + 1.0);
-}

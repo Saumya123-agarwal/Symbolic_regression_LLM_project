@@ -1,4 +1,4 @@
-include "math_library.dfy"
+include "../math_library.dfy"
 
 method agent_PO12(t: real, x: real, v: real, beta: real, gamma: real, omega0: real) returns (r: real)
     requires 0.0 <= t <= 60.0
