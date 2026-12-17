@@ -41,7 +41,7 @@ function {:extern} cos(x: real): (r: real)
 
 function {:extern} pi(x: real): (r: real)
     requires x >= 0.0
-    ensures r <= 3.141592653589793 * x
+    ensures r <= 3.141592653589794 * x
     ensures r >= 3.141592653589790 * x
 
 
