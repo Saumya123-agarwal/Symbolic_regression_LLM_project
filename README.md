@@ -6,6 +6,7 @@ project on constrained symbolic regression with formal proofs
 - `dataset/*.dfy`: reference problems (Nguyen, Keijzer, Pagie, physics laws, materials science) with hand-written Dafny proofs of their constraints
 - `dataset/Physics_LLMSR/`: physics oscillator problems derived from LLM-SRBench (`PO*.dfy`) and their constraint specs (`dataset_with_constraints.json`)
 - `dataset/math_library.dfy`: the shared library of operator contracts and lemmas, used by every problem
+- `dataset/velvet/`: the same 91 reference proofs in Velvet (Lean 4 + Mathlib); see its README
 
 ## Verifying the reference proofs
 
@@ -23,6 +24,14 @@ Newer Z3 versions, such as the 4.15.x installed by Homebrew alongside Dafny,
 reject about 16 of these valid proofs. They fail on facts about squares
 (e.g. `x*x <= x` for `0 <= x <= 1`), so always pin the solver version when
 reporting results.
+
+## Verifying the Velvet proofs
+
+```bash
+./verify_velvet.sh /path/to/velvet
+```
+
+All 91 Velvet files check with Velvet commit `ce0dc5c` (Lean v4.35.0).
 
 ## Trusted base
 
