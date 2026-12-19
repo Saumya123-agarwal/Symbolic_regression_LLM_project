@@ -18,6 +18,6 @@ README).
 Check them with `../../verify_velvet.sh /path/to/velvet`.
 
 The files are generated from the Dafny references by the pipeline's
-`scripts/build_velvet_refs.py`: 27 of the 120 methods are proved by Velvet's
+`scripts/build_velvet_refs.py`: 27 of the 204 methods are proved by Velvet's
 automation (`finish`) alone, 18 have hand-written proofs, and the rest use a
 general tactic script.

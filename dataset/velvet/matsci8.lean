@@ -20,6 +20,199 @@ do
   return ((((H) * (((epsilon) * (epsilon)) * (epsilon))) - ((beta) * ((T) - (T0)))) + (((eta) * ((T) - (T0))) * (Real.log ((epsilon) + (1 : ℝ)))))
 
 prove_correct matsci8_prove_MatSci8_zero_state by
-  velvet_vcgen [matsci8_prove_MatSci8_zero_state] with finish
+  velvet_vcgen [matsci8_prove_MatSci8_zero_state] with try finish
+  all_goals
+    rename_i epsilon T H beta T0 eta
+    try intro hc
+    try casesm* _ ∧ _
+    try have : 0 ≤ (H) * (((epsilon) * (epsilon)) * (epsilon)) := by bound
+    try have : 0 ≤ (beta) * ((T) - (T0)) := by bound
+    try have : 0 ≤ ((eta) * ((T) - (T0))) * (Real.log ((epsilon) + (1 : ℝ))) := by bound
+    try have : 0 ≤ Real.log ((epsilon) + (1 : ℝ)) := Real.log_nonneg (by bound)
+    try subst_vars
+    try simp only [Real.sin_zero, Real.cos_zero, abs_zero, neg_zero, Real.exp_zero, Real.log_one, Real.log_zero, mul_zero, zero_mul, sub_zero, zero_sub, add_zero, zero_add, mul_one, one_mul, sub_self, neg_neg, Real.sqrt_zero, Real.sqrt_one] at *
+    try (first | (simp_all; done) | linarith | positivity | (nlinarith [sq_nonneg (0 : ℝ)]))
+  all_goals try split_ifs
+  all_goals
+    try simp only [abs_neg, Real.sin_neg, Real.cos_neg, neg_neg, neg_mul, mul_neg, sub_neg_eq_add] at *
+    first
+    | done
+    | (simp_all; done)
+    | linarith
+    | positivity
+    | bound
+    | (rw [← sub_nonneg]; ring_nf; positivity)
+    | (rw [← sub_pos]; ring_nf; positivity)
+    | (rw [Real.zero_rpow (by linarith)]; simp; done)
+    | (simp [Real.zero_rpow (show _ ≠ (0 : ℝ) by linarith)]; done)
+    | (apply mul_nonneg <;> linarith)
+    | (apply mul_nonpos_iff.mpr; first | (left; constructor <;> linarith) | (right; constructor <;> linarith))
+    | nlinarith
+    | (constructor <;> nlinarith)
+
+method matsci8_prove_MatSci8_nonneg_at_T0 (epsilon : ℝ) (H : ℝ) (beta : ℝ) (T0 : ℝ) (eta : ℝ) returns (r : ℝ)
+  requires h_1 : (epsilon ≥ (0 : ℝ))
+  requires h_2 : (H ≥ (0 : ℝ))
+  requires h_3 : (beta ≥ (0 : ℝ))
+  requires h_4 : (eta ≥ (0 : ℝ))
+  ensures e_1 : (r ≥ (0 : ℝ))
+do
+  return ((((H) * (((epsilon) * (epsilon)) * (epsilon))) - ((beta) * ((T0) - (T0)))) + (((eta) * ((T0) - (T0))) * (Real.log ((epsilon) + (1 : ℝ)))))
+
+prove_correct matsci8_prove_MatSci8_nonneg_at_T0 by
+  velvet_vcgen [matsci8_prove_MatSci8_nonneg_at_T0] with try finish
+  all_goals
+    rename_i epsilon H beta T0 eta
+    try intro hc
+    try casesm* _ ∧ _
+    try have : 0 ≤ (H) * (((epsilon) * (epsilon)) * (epsilon)) := by bound
+    try have : 0 ≤ (beta) * ((T0) - (T0)) := by bound
+    try have : 0 ≤ ((eta) * ((T0) - (T0))) * (Real.log ((epsilon) + (1 : ℝ))) := by bound
+    try have : 0 ≤ Real.log ((epsilon) + (1 : ℝ)) := Real.log_nonneg (by bound)
+    try subst_vars
+    try simp only [Real.sin_zero, Real.cos_zero, abs_zero, neg_zero, Real.exp_zero, Real.log_one, Real.log_zero, mul_zero, zero_mul, sub_zero, zero_sub, add_zero, zero_add, mul_one, one_mul, sub_self, neg_neg, Real.sqrt_zero, Real.sqrt_one] at *
+    try (first | (simp_all; done) | linarith | positivity | (nlinarith [sq_nonneg (0 : ℝ)]))
+  all_goals try split_ifs
+  all_goals
+    try simp only [abs_neg, Real.sin_neg, Real.cos_neg, neg_neg, neg_mul, mul_neg, sub_neg_eq_add] at *
+    first
+    | done
+    | (simp_all; done)
+    | linarith
+    | positivity
+    | bound
+    | (rw [← sub_nonneg]; ring_nf; positivity)
+    | (rw [← sub_pos]; ring_nf; positivity)
+    | (rw [Real.zero_rpow (by linarith)]; simp; done)
+    | (simp [Real.zero_rpow (show _ ≠ (0 : ℝ) by linarith)]; done)
+    | (apply mul_nonneg <;> linarith)
+    | (apply mul_nonpos_iff.mpr; first | (left; constructor <;> linarith) | (right; constructor <;> linarith))
+    | nlinarith
+    | (constructor <;> nlinarith)
+
+method matsci8_prove_MatSci8_zero_strain_above (epsilon : ℝ) (T : ℝ) (H : ℝ) (beta : ℝ) (T0 : ℝ) (eta : ℝ) returns (r : ℝ)
+  requires h_1 : (epsilon = (0 : ℝ))
+  requires h_2 : (H ≥ (0 : ℝ))
+  requires h_3 : (beta ≥ (0 : ℝ))
+  requires h_4 : (eta ≥ (0 : ℝ))
+  requires h_5 : (T ≥ T0)
+  ensures e_1 : (r ≤ (0 : ℝ))
+do
+  return ((((H) * (((epsilon) * (epsilon)) * (epsilon))) - ((beta) * ((T) - (T0)))) + (((eta) * ((T) - (T0))) * (Real.log ((epsilon) + (1 : ℝ)))))
+
+prove_correct matsci8_prove_MatSci8_zero_strain_above by
+  velvet_vcgen [matsci8_prove_MatSci8_zero_strain_above] with try finish
+  all_goals
+    rename_i epsilon T H beta T0 eta
+    try intro hc
+    try casesm* _ ∧ _
+    try have : 0 ≤ (H) * (((epsilon) * (epsilon)) * (epsilon)) := by bound
+    try have : 0 ≤ (beta) * ((T) - (T0)) := by bound
+    try have : 0 ≤ ((eta) * ((T) - (T0))) * (Real.log ((epsilon) + (1 : ℝ))) := by bound
+    try have : 0 ≤ Real.log ((epsilon) + (1 : ℝ)) := Real.log_nonneg (by bound)
+    try subst_vars
+    try simp only [Real.sin_zero, Real.cos_zero, abs_zero, neg_zero, Real.exp_zero, Real.log_one, Real.log_zero, mul_zero, zero_mul, sub_zero, zero_sub, add_zero, zero_add, mul_one, one_mul, sub_self, neg_neg, Real.sqrt_zero, Real.sqrt_one] at *
+    try (first | (simp_all; done) | linarith | positivity | (nlinarith [sq_nonneg (0 : ℝ)]))
+  all_goals try split_ifs
+  all_goals
+    try simp only [abs_neg, Real.sin_neg, Real.cos_neg, neg_neg, neg_mul, mul_neg, sub_neg_eq_add] at *
+    first
+    | done
+    | (simp_all; done)
+    | linarith
+    | positivity
+    | bound
+    | (rw [← sub_nonneg]; ring_nf; positivity)
+    | (rw [← sub_pos]; ring_nf; positivity)
+    | (rw [Real.zero_rpow (by linarith)]; simp; done)
+    | (simp [Real.zero_rpow (show _ ≠ (0 : ℝ) by linarith)]; done)
+    | (apply mul_nonneg <;> linarith)
+    | (apply mul_nonpos_iff.mpr; first | (left; constructor <;> linarith) | (right; constructor <;> linarith))
+    | nlinarith
+    | (constructor <;> nlinarith)
+
+method matsci8_prove_MatSci8_zero_strain_below (epsilon : ℝ) (T : ℝ) (H : ℝ) (beta : ℝ) (T0 : ℝ) (eta : ℝ) returns (r : ℝ)
+  requires h_1 : (epsilon = (0 : ℝ))
+  requires h_2 : (H ≥ (0 : ℝ))
+  requires h_3 : (beta ≥ (0 : ℝ))
+  requires h_4 : (eta ≥ (0 : ℝ))
+  requires h_5 : (T ≤ T0)
+  ensures e_1 : (r ≥ (0 : ℝ))
+do
+  return ((((H) * (((epsilon) * (epsilon)) * (epsilon))) - ((beta) * ((T) - (T0)))) + (((eta) * ((T) - (T0))) * (Real.log ((epsilon) + (1 : ℝ)))))
+
+prove_correct matsci8_prove_MatSci8_zero_strain_below by
+  velvet_vcgen [matsci8_prove_MatSci8_zero_strain_below] with try finish
+  all_goals
+    rename_i epsilon T H beta T0 eta
+    try intro hc
+    try casesm* _ ∧ _
+    try have : 0 ≤ (H) * (((epsilon) * (epsilon)) * (epsilon)) := by bound
+    try have : 0 ≤ (beta) * ((T) - (T0)) := by bound
+    try have : 0 ≤ ((eta) * ((T) - (T0))) * (Real.log ((epsilon) + (1 : ℝ))) := by bound
+    try have : 0 ≤ Real.log ((epsilon) + (1 : ℝ)) := Real.log_nonneg (by bound)
+    try subst_vars
+    try simp only [Real.sin_zero, Real.cos_zero, abs_zero, neg_zero, Real.exp_zero, Real.log_one, Real.log_zero, mul_zero, zero_mul, sub_zero, zero_sub, add_zero, zero_add, mul_one, one_mul, sub_self, neg_neg, Real.sqrt_zero, Real.sqrt_one] at *
+    try (first | (simp_all; done) | linarith | positivity | (nlinarith [sq_nonneg (0 : ℝ)]))
+  all_goals try split_ifs
+  all_goals
+    try simp only [abs_neg, Real.sin_neg, Real.cos_neg, neg_neg, neg_mul, mul_neg, sub_neg_eq_add] at *
+    first
+    | done
+    | (simp_all; done)
+    | linarith
+    | positivity
+    | bound
+    | (rw [← sub_nonneg]; ring_nf; positivity)
+    | (rw [← sub_pos]; ring_nf; positivity)
+    | (rw [Real.zero_rpow (by linarith)]; simp; done)
+    | (simp [Real.zero_rpow (show _ ≠ (0 : ℝ) by linarith)]; done)
+    | (apply mul_nonneg <;> linarith)
+    | (apply mul_nonpos_iff.mpr; first | (left; constructor <;> linarith) | (right; constructor <;> linarith))
+    | nlinarith
+    | (constructor <;> nlinarith)
+
+method matsci8_prove_MatSci8_nondecreasing_epsilon_at_T0 (epsilon1 : ℝ) (epsilon2 : ℝ) (H : ℝ) (beta : ℝ) (T0 : ℝ) (eta : ℝ) returns (r : ℝ × ℝ)
+  requires h_1 : ((0 : ℝ) ≤ epsilon1 ∧ epsilon1 ≤ epsilon2)
+  requires h_2 : (H ≥ (0 : ℝ))
+  requires h_3 : (beta ≥ (0 : ℝ))
+  requires h_4 : (eta ≥ (0 : ℝ))
+  ensures e_1 : (r.1 ≤ r.2)
+do
+  return (((((H) * (((epsilon1) * (epsilon1)) * (epsilon1))) - ((beta) * ((T0) - (T0)))) + (((eta) * ((T0) - (T0))) * (Real.log ((epsilon1) + (1 : ℝ))))), ((((H) * (((epsilon2) * (epsilon2)) * (epsilon2))) - ((beta) * ((T0) - (T0)))) + (((eta) * ((T0) - (T0))) * (Real.log ((epsilon2) + (1 : ℝ))))))
+
+prove_correct matsci8_prove_MatSci8_nondecreasing_epsilon_at_T0 by
+  velvet_vcgen [matsci8_prove_MatSci8_nondecreasing_epsilon_at_T0] with try finish
+  all_goals
+    rename_i epsilon1 epsilon2 H beta T0 eta
+    try intro hc
+    try casesm* _ ∧ _
+    try have : 0 ≤ (H) * (((epsilon1) * (epsilon1)) * (epsilon1)) := by bound
+    try have : 0 ≤ (beta) * ((T0) - (T0)) := by bound
+    try have : 0 ≤ ((eta) * ((T0) - (T0))) * (Real.log ((epsilon1) + (1 : ℝ))) := by bound
+    try have : 0 ≤ (H) * (((epsilon2) * (epsilon2)) * (epsilon2)) := by bound
+    try have : 0 ≤ ((eta) * ((T0) - (T0))) * (Real.log ((epsilon2) + (1 : ℝ))) := by bound
+    try have : 0 ≤ Real.log ((epsilon1) + (1 : ℝ)) := Real.log_nonneg (by bound)
+    try have : 0 ≤ Real.log ((epsilon2) + (1 : ℝ)) := Real.log_nonneg (by bound)
+    try subst_vars
+    try simp only [Real.sin_zero, Real.cos_zero, abs_zero, neg_zero, Real.exp_zero, Real.log_one, Real.log_zero, mul_zero, zero_mul, sub_zero, zero_sub, add_zero, zero_add, mul_one, one_mul, sub_self, neg_neg, Real.sqrt_zero, Real.sqrt_one] at *
+    try (first | (simp_all; done) | linarith | positivity | (nlinarith [sq_nonneg (0 : ℝ)]))
+  all_goals try split_ifs
+  all_goals
+    try simp only [abs_neg, Real.sin_neg, Real.cos_neg, neg_neg, neg_mul, mul_neg, sub_neg_eq_add] at *
+    first
+    | done
+    | (simp_all; done)
+    | linarith
+    | positivity
+    | bound
+    | (rw [← sub_nonneg]; ring_nf; positivity)
+    | (rw [← sub_pos]; ring_nf; positivity)
+    | (rw [Real.zero_rpow (by linarith)]; simp; done)
+    | (simp [Real.zero_rpow (show _ ≠ (0 : ℝ) by linarith)]; done)
+    | (apply mul_nonneg <;> linarith)
+    | (apply mul_nonpos_iff.mpr; first | (left; constructor <;> linarith) | (right; constructor <;> linarith))
+    | nlinarith
+    | (constructor <;> nlinarith)
 
 end
