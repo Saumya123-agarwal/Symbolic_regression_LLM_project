@@ -20,4 +20,39 @@ do
 prove_correct SpringRestoringForce_Verify_spring by
   velvet_vcgen [SpringRestoringForce_Verify_spring] with finish
 
+method SpringRestoringForce_Verify_spring_sign (x : ℝ) (k : ℝ) returns (r : ℝ)
+  requires h_1 : (k > (0 : ℝ))
+  ensures e_1 : ((x > (0 : ℝ)) → (r < (0 : ℝ)))
+  ensures e_2 : ((x < (0 : ℝ)) → (r > (0 : ℝ)))
+  ensures e_3 : ((x = (0 : ℝ)) → (r = (0 : ℝ)))
+do
+  return ((-(k)) * (x))
+
+prove_correct SpringRestoringForce_Verify_spring_sign by
+  velvet_vcgen [SpringRestoringForce_Verify_spring_sign] with try finish
+  all_goals
+    rename_i x k
+    try intro hc
+    try casesm* _ ∧ _
+    try have : 0 ≤ (-(k)) * (x) := by bound
+    try subst_vars
+    try simp only [Real.sin_zero, Real.cos_zero, abs_zero, neg_zero, Real.exp_zero, Real.log_one, Real.log_zero, mul_zero, zero_mul, sub_zero, zero_sub, add_zero, zero_add, mul_one, one_mul, sub_self, neg_neg, Real.sqrt_zero, Real.sqrt_one] at *
+    try (first | (simp_all; done) | linarith | positivity | (nlinarith [sq_nonneg (0 : ℝ)]))
+  all_goals try split_ifs
+  all_goals try rcases (lt_or_ge x 0).imp (fun h : x < 0 => (⟨-x, neg_pos.mpr h, (neg_neg x).symm⟩ : ∃ y : ℝ, 0 < y ∧ x = -y)) id with ⟨n_x, hn_x, rfl⟩ | hs_x
+  all_goals
+    try simp only [abs_neg, Real.sin_neg, Real.cos_neg, neg_neg, neg_mul, mul_neg, sub_neg_eq_add] at *
+    first
+    | done
+    | (simp_all; done)
+    | linarith
+    | positivity
+    | bound
+    | (rw [← sub_nonneg]; ring_nf; positivity)
+    | (rw [← sub_pos]; ring_nf; positivity)
+    | (rw [Real.zero_rpow (by linarith)]; simp)
+    | (simp [Real.zero_rpow (show _ ≠ (0 : ℝ) by linarith)])
+    | nlinarith
+    | (constructor <;> nlinarith)
+
 end

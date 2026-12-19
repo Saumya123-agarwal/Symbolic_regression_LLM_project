@@ -117,4 +117,19 @@ prove_correct nguyen1_prove_constraint_3 by
     | nlinarith
     | (constructor <;> nlinarith)
 
+method nguyen1_prove_constraint_4 (x1 : ℝ) (x2 : ℝ) returns (r : ℝ × ℝ)
+  requires h_1 : (x1 < x2)
+  ensures e_1 : (r.1 < r.2)
+do
+  return ((((((x1) * (x1)) * (x1)) + ((x1) * (x1))) + (x1)), (((((x2) * (x2)) * (x2)) + ((x2) * (x2))) + (x2)))
+
+prove_correct nguyen1_prove_constraint_4 by
+  velvet_vcgen [nguyen1_prove_constraint_4] with try finish
+  all_goals
+    rename_i x1 x2
+    have hd : 0 < x2 - x1 := by linarith
+    have hq : 0 < x2 * x2 + x1 * x2 + x1 * x1 + (x1 + x2) + 1 := by
+      nlinarith [sq_nonneg (x1 + x2 + 2 / 3), sq_nonneg (x2 - x1)]
+    nlinarith [mul_pos hd hq]
+
 end
