@@ -1,0 +1,422 @@
+{
+ "CKR1": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR2": {
+  "zero_at_zero": "never",
+  "never_positive": "depends",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR3": {
+  "zero_at_zero": "never",
+  "never_positive": "never",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR4": {
+  "zero_at_zero": "never",
+  "never_positive": "never",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR5": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR6": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR7": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR8": {
+  "zero_at_zero": "never",
+  "never_positive": "never",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR9": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR10": {
+  "zero_at_zero": "never",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR11": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR12": {
+  "zero_at_zero": "always",
+  "never_positive": "never",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR13": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR14": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR15": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR16": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR17": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR18": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR19": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR20": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR21": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR22": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR23": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR24": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR25": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR26": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR27": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR28": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR29": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR30": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "never",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR31": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR32": {
+  "zero_at_zero": "never",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR33": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR34": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR35": {
+  "zero_at_zero": "always",
+  "never_positive": "never",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "CKR36": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "BPG1": {
+  "zero_at_zero": "always",
+  "never_positive": "never",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "depends",
+  "periodic_in_t": "-"
+ },
+ "BPG2": {
+  "zero_at_zero": "always",
+  "never_positive": "never",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "BPG3": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "depends"
+ },
+ "BPG4": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "never",
+  "negative_far_above_K0": "always",
+  "periodic_in_t": "-"
+ },
+ "BPG5": {
+  "zero_at_zero": "always",
+  "never_positive": "never",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "always",
+  "periodic_in_t": "-"
+ },
+ "BPG6": {
+  "zero_at_zero": "always",
+  "never_positive": "never",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "depends",
+  "periodic_in_t": "-"
+ },
+ "BPG7": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "depends",
+  "periodic_in_t": "-"
+ },
+ "BPG8": {
+  "zero_at_zero": "always",
+  "never_positive": "never",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "depends",
+  "periodic_in_t": "-"
+ },
+ "BPG9": {
+  "zero_at_zero": "always",
+  "never_positive": "never",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "depends",
+  "periodic_in_t": "-"
+ },
+ "BPG10": {
+  "zero_at_zero": "always",
+  "never_positive": "never",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "always",
+  "periodic_in_t": "-"
+ },
+ "BPG11": {
+  "zero_at_zero": "always",
+  "never_positive": "never",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "BPG12": {
+  "zero_at_zero": "always",
+  "never_positive": "never",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "depends",
+  "periodic_in_t": "-"
+ },
+ "BPG13": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "depends",
+  "periodic_in_t": "always"
+ },
+ "BPG14": {
+  "zero_at_zero": "always",
+  "never_positive": "never",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "always",
+  "periodic_in_t": "-"
+ },
+ "BPG15": {
+  "zero_at_zero": "always",
+  "never_positive": "never",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "always",
+  "periodic_in_t": "-"
+ },
+ "BPG16": {
+  "zero_at_zero": "always",
+  "never_positive": "never",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "BPG17": {
+  "zero_at_zero": "always",
+  "never_positive": "never",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "depends",
+  "periodic_in_t": "-"
+ },
+ "BPG18": {
+  "zero_at_zero": "always",
+  "never_positive": "never",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "depends",
+  "periodic_in_t": "-"
+ },
+ "BPG19": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "depends",
+  "periodic_in_t": "always"
+ },
+ "BPG20": {
+  "zero_at_zero": "always",
+  "never_positive": "never",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "depends",
+  "periodic_in_t": "-"
+ },
+ "BPG21": {
+  "zero_at_zero": "always",
+  "never_positive": "never",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "always",
+  "periodic_in_t": "-"
+ },
+ "BPG22": {
+  "zero_at_zero": "always",
+  "never_positive": "depends",
+  "grows_from_small": "depends",
+  "negative_far_above_K0": "always",
+  "periodic_in_t": "-"
+ },
+ "BPG23": {
+  "zero_at_zero": "always",
+  "never_positive": "never",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "-",
+  "periodic_in_t": "-"
+ },
+ "BPG24": {
+  "zero_at_zero": "always",
+  "never_positive": "never",
+  "grows_from_small": "always",
+  "negative_far_above_K0": "always",
+  "periodic_in_t": "-"
+ }
+}

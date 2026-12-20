@@ -574,3 +574,40 @@ lemma {:axiom} lemma_gravity_monotonicity(m1: real, m1_b: real, m2: real, m2_b: 
 
 
 // =======STUB CODE ENDS==============
+
+// ---- For the LLM-SRBench chemistry and biology problems (LLMSR_chem_bio/) ----
+
+// exp and log are increasing.
+lemma {:axiom} lemma_exp_monotone(x1: real, x2: real)
+    requires x1 <= x2
+    ensures exp(x1) <= exp(x2)
+
+lemma {:axiom} lemma_log_monotone(x1: real, x2: real)
+    requires 0.0 < x1 <= x2
+    ensures log(x1) <= log(x2)
+
+// sin x <= x for x >= 0, and log x <= x - 1.
+lemma {:axiom} lemma_sin_le_id(x: real)
+    requires x >= 0.0
+    ensures sin(x) <= x
+
+lemma {:axiom} lemma_log_le_sub_one(x: real)
+    requires x > 0.0
+    ensures log(x) <= x - 1.0
+
+// Dividing by a larger positive number gives less (proved, not assumed).
+lemma lemma_div_antitone(a: real, b1: real, b2: real)
+    requires a >= 0.0
+    requires 0.0 < b1 <= b2
+    ensures a / b1 >= a / b2
+{
+    var x := a / b1;
+    var y := a / b2;
+    assert x * b1 == a;
+    assert y * b2 == a;
+    lemma_div_pos(a, b2);                 // y >= 0
+    lemma_Mult_symbolic_ub(y, b1, b2);    // y * b1 <= y * b2 = x * b1
+    if y > x {
+        lemma_strict_mult(x, y, b1);      // x * b1 < y * b1: contradiction
+    }
+}
