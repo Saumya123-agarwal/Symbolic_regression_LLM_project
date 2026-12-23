@@ -13,7 +13,7 @@ method agent_PO35(beta: real, mu: real, omega02: real, gamma: real, v: real, x: 
 {
     var v2: real := v * v;
     var abs_v: real := abs(v);
-    var pow_term: real := pow(abs_v, 0.33);
+    var pow_term: real := pow(abs_v, 1.0 / 3.0);
     var factor: real := gamma * pow_term + 1.0;
     
     var term1: real := 2.0 * beta * v;
@@ -27,7 +27,7 @@ method agent_PO35(beta: real, mu: real, omega02: real, gamma: real, v: real, x: 
         assert v2 == 0.0;
         assert term2 == 0.0;
         
-        lemma_pow_zero_base(0.33);
+        lemma_pow_zero_base(1.0 / 3.0);
         assert pow_term == 0.0;
         assert factor == 1.0;
         assert term3_part == omega02;
@@ -62,6 +62,7 @@ method agent_PO35(beta: real, mu: real, omega02: real, gamma: real, v: real, x: 
             lemma_square_even(v);
             var neg_v := -v;
             lemma_Mult_symbolic_ub(neg_v, neg_v, 1.0);
+            assert neg_v * neg_v == v2;
             assert v2 <= 1.0;
             assert 1.0 - v2 >= 0.0;
             lemma_Mult_pos(mu, 1.0 - v2);

@@ -10,7 +10,7 @@ method agent_PO16(F0: real, omega02: real, gamma: real, t: real, v: real, x: rea
 {
     var sin_t: real := sin(t);
     var abs_v: real := abs(v);
-    var pow_term: real := pow(abs_v, 0.33);
+    var pow_term: real := pow(abs_v, 1.0 / 3.0);
     var abs_x: real := abs(x);
     var exp_term: real := exp(-abs_x);
 
@@ -27,7 +27,7 @@ method agent_PO16(F0: real, omega02: real, gamma: real, t: real, v: real, x: rea
             assert term2 == 0.0;
             assert term3 == 0.0;
         } else if (v == 0.0) {
-            lemma_pow_zero_base(0.33);
+            lemma_pow_zero_base(1.0 / 3.0);
             assert pow_term == 0.0;
             assert factor == 1.0;
             

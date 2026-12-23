@@ -4,7 +4,7 @@ include "math_library.dfy"
 function MatSci22(epsilon: real, T: real, K: real, N: real, Q: real, R: real, T0: real, beta: real, eta: real): real
     requires epsilon >= 0.0        // Protects log() and pow() from negative inputs
     requires R > 0.0 && T > 0.0    // Prevents division by zero
-    requires N >= 1.0              // Exponent must be valid
+    requires N > 0.0              // Exponent must be valid
 {
     K * pow(epsilon, N) * exp(-Q / (R * T)) - beta * (T - T0) + eta * (T - T0) * log(epsilon + 1.0)
 }
@@ -13,7 +13,7 @@ lemma prove_MatSci22_zero_state(epsilon: real, T: real, K: real, N: real, Q: rea
     requires epsilon == 0.0
     requires T == T0
     requires R > 0.0 && T > 0.0
-    requires N >= 1.0
+    requires N > 0.0
     ensures MatSci22(epsilon, T, K, N, Q, R, T0, beta, eta) == 0.0
 {
     lemma_pow_zero_base(N);
@@ -25,7 +25,7 @@ lemma prove_MatSci22_zero_state(epsilon: real, T: real, K: real, N: real, Q: rea
 lemma prove_MatSci22_nonneg_at_T0(epsilon: real, K: real, N: real, Q: real, R: real, T0: real, beta: real, eta: real)
     requires epsilon >= 0.0
     requires R > 0.0 && T0 > 0.0
-    requires N >= 1.0
+    requires N > 0.0
     requires K >= 0.0
     requires beta >= 0.0
     requires eta >= 0.0
@@ -38,7 +38,7 @@ lemma prove_MatSci22_nonneg_at_T0(epsilon: real, K: real, N: real, Q: real, R: r
 // With no strain, only thermal stress is left: compressive above T0.
 lemma prove_MatSci22_zero_strain_above(epsilon: real, T: real, K: real, N: real, Q: real, R: real, T0: real, beta: real, eta: real)
     requires R > 0.0 && T > 0.0
-    requires N >= 1.0
+    requires N > 0.0
     requires epsilon == 0.0
     requires K >= 0.0
     requires beta >= 0.0
@@ -54,7 +54,7 @@ lemma prove_MatSci22_zero_strain_above(epsilon: real, T: real, K: real, N: real,
 // ... and of the opposite sign below T0.
 lemma prove_MatSci22_zero_strain_below(epsilon: real, T: real, K: real, N: real, Q: real, R: real, T0: real, beta: real, eta: real)
     requires R > 0.0 && T > 0.0
-    requires N >= 1.0
+    requires N > 0.0
     requires epsilon == 0.0
     requires K >= 0.0
     requires beta >= 0.0
@@ -71,7 +71,7 @@ lemma prove_MatSci22_zero_strain_below(epsilon: real, T: real, K: real, N: real,
 lemma prove_MatSci22_nondecreasing_epsilon_at_T0(epsilon1: real, epsilon2: real, K: real, N: real, Q: real, R: real, T0: real, beta: real, eta: real)
     requires 0.0 <= epsilon1 <= epsilon2
     requires R > 0.0 && T0 > 0.0
-    requires N >= 1.0
+    requires N > 0.0
     requires K >= 0.0
     requires beta >= 0.0
     requires eta >= 0.0

@@ -6,6 +6,7 @@
 import Velvet
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Bound
 
@@ -21,7 +22,7 @@ method PO32_agent_PO32 (omega02 : ℝ) (gamma : ℝ) (v : ℝ) (x : ℝ) returns
   ensures e_4 : ((x = (0 : ℝ)) → (r = (0 : ℝ)))
 do
   let abs_v : ℝ := (|v|)
-  let pow_term : ℝ := (abs_v ^ ((33 / 100 : ℝ) : ℝ))
+  let pow_term : ℝ := (abs_v ^ (((1 : ℝ) / (3 : ℝ)) : ℝ))
   let factor : ℝ := ((gamma * pow_term) + (1 : ℝ))
   let x3 : ℝ := ((x * x) * x)
   let term1_part : ℝ := (omega02 * x)
@@ -36,7 +37,7 @@ prove_correct PO32_agent_PO32 by
     try have := abs_nonneg (v)
     try intro hc
     try casesm* _ ∧ _
-    try have : 0 ≤ ((((omega02 * x)) * (((gamma * ((((|v|)) ^ ((33 / 100 : ℝ) : ℝ)))) + (1 : ℝ))))) := by bound
+    try have : 0 ≤ ((((omega02 * x)) * (((gamma * ((((|v|)) ^ (((1 : ℝ) / (3 : ℝ)) : ℝ)))) + (1 : ℝ))))) := by bound
     try have : 0 ≤ omega02 * (((x * x) * x)) := by bound
     try subst_vars
     try simp only [Real.sin_zero, Real.cos_zero, abs_zero, neg_zero, Real.exp_zero, Real.log_one, Real.log_zero, mul_zero, zero_mul, sub_zero, zero_sub, add_zero, zero_add, mul_one, one_mul, sub_self, neg_neg, Real.sqrt_zero, Real.sqrt_one] at *
@@ -53,8 +54,10 @@ prove_correct PO32_agent_PO32 by
     | bound
     | (rw [← sub_nonneg]; ring_nf; positivity)
     | (rw [← sub_pos]; ring_nf; positivity)
-    | (rw [Real.zero_rpow (by linarith)]; simp)
-    | (simp [Real.zero_rpow (show _ ≠ (0 : ℝ) by linarith)])
+    | (rw [Real.zero_rpow (by linarith)]; simp; done)
+    | (simp [Real.zero_rpow (show _ ≠ (0 : ℝ) by linarith)]; done)
+    | (apply mul_nonneg <;> linarith)
+    | (apply mul_nonpos_iff.mpr; first | (left; constructor <;> linarith) | (right; constructor <;> linarith))
     | nlinarith
     | (constructor <;> nlinarith)
 

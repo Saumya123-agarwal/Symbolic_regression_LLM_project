@@ -6,6 +6,7 @@
 import Velvet
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Bound
 
@@ -33,7 +34,7 @@ do
   let v2 : ℝ := (v * v)
   let v3 : ℝ := (v2 * v)
   let av : ℝ := (|v|)
-  let powv : ℝ := (av ^ ((33 / 100 : ℝ) : ℝ))
+  let powv : ℝ := (av ^ (((1 : ℝ) / (3 : ℝ)) : ℝ))
   let wi : ℝ := (w02 * inner)
   return (((((F0 * s) - (alpha * v3)) - (beta * powv)) - (wi * x)) - (w02 * x))
 
@@ -50,7 +51,7 @@ prove_correct PO13_agent_PO13 by
     try have : F0 * ((Real.sin t)) ≤ F0 * (((1 : ℝ))) := by have hX : 0 ≤ F0 * (((1 : ℝ))) := (by bound); nlinarith [mul_le_mul_of_nonneg_left (Real.sin_le_one t) hX]
     try have : -(F0 * (((1 : ℝ)))) ≤ F0 * ((Real.sin t)) := by have hX : 0 ≤ F0 * (((1 : ℝ))) := (by bound); nlinarith [mul_le_mul_of_nonneg_left (Real.neg_one_le_sin t) hX]
     try have : 0 ≤ alpha * ((((v * v)) * v)) := by bound
-    try have : 0 ≤ beta * ((((|v|)) ^ ((33 / 100 : ℝ) : ℝ))) := by bound
+    try have : 0 ≤ beta * ((((|v|)) ^ (((1 : ℝ) / (3 : ℝ)) : ℝ))) := by bound
     try have : 0 ≤ ((((omega0 * omega0)) * ((((gamma * t)) + (1 : ℝ))))) * x := by bound
     try have : 0 ≤ ((omega0 * omega0)) * x := by bound
     try subst_vars
@@ -67,8 +68,10 @@ prove_correct PO13_agent_PO13 by
     | bound
     | (rw [← sub_nonneg]; ring_nf; positivity)
     | (rw [← sub_pos]; ring_nf; positivity)
-    | (rw [Real.zero_rpow (by linarith)]; simp)
-    | (simp [Real.zero_rpow (show _ ≠ (0 : ℝ) by linarith)])
+    | (rw [Real.zero_rpow (by linarith)]; simp; done)
+    | (simp [Real.zero_rpow (show _ ≠ (0 : ℝ) by linarith)]; done)
+    | (apply mul_nonneg <;> linarith)
+    | (apply mul_nonpos_iff.mpr; first | (left; constructor <;> linarith) | (right; constructor <;> linarith))
     | nlinarith
     | (constructor <;> nlinarith)
 

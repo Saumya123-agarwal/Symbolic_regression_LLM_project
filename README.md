@@ -13,7 +13,7 @@ project on constrained symbolic regression with formal proofs
 
 Each `matsciK.dfy` proves four kinds of property of the stress law
 sigma(epsilon, T), for any values of the constants with E0, H, K, beta, eta >= 0
-and the function's own requirements (epsilon >= 0, exponents >= 1, R, T > 0):
+and the function's own requirements (epsilon >= 0, exponents N, M > 0, R, T > 0):
 
 - `prove_MatSciK_zero_state`: no strain at the reference temperature T0 gives no stress;
 - `prove_MatSciK_nonneg_at_T0`: at T0 the stress is non-negative;

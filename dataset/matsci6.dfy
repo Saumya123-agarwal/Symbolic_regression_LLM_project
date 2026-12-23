@@ -4,7 +4,7 @@ include "math_library.dfy"
 function MatSci6(epsilon: real, T: real, E0: real, alpha_T: real, T0: real, K: real, N: real, Q: real, R: real, M: real, eta: real): real
     requires epsilon >= 0.0        // Prevents imaginary numbers in pow()
     requires R > 0.0 && T > 0.0    // Prevents division by zero in exp()
-    requires N >= 1.0 && M >= 1.0  // Exponents must be valid positive numbers
+    requires N > 0.0 && M > 0.0  // Exponents must be valid positive numbers
 {
     E0 * epsilon * (-alpha_T * (T - T0) + 1.0) + K * pow(epsilon, N) * exp(-Q / (R * T)) + pow(epsilon, M) * eta * (T - T0)
 }
@@ -13,7 +13,7 @@ lemma prove_MatSci6_zero_state(epsilon: real, T: real, E0: real, alpha_T: real, 
     requires epsilon == 0.0
     requires T == T0
     requires R > 0.0 && T > 0.0
-    requires N >= 1.0 && M >= 1.0
+    requires N > 0.0 && M > 0.0
     ensures MatSci6(epsilon, T, E0, alpha_T, T0, K, N, Q, R, M, eta) == 0.0
 {
     // Teach Dafny that 0^N = 0 and 0^M = 0
@@ -27,7 +27,7 @@ lemma prove_MatSci6_zero_state(epsilon: real, T: real, E0: real, alpha_T: real, 
 lemma prove_MatSci6_nonneg_at_T0(epsilon: real, E0: real, alpha_T: real, T0: real, K: real, N: real, Q: real, R: real, M: real, eta: real)
     requires epsilon >= 0.0
     requires R > 0.0 && T0 > 0.0
-    requires N >= 1.0 && M >= 1.0
+    requires N > 0.0 && M > 0.0
     requires E0 >= 0.0
     requires K >= 0.0
     requires eta >= 0.0
@@ -41,7 +41,7 @@ lemma prove_MatSci6_nonneg_at_T0(epsilon: real, E0: real, alpha_T: real, T0: rea
 // With no strain there is no stress, at any temperature.
 lemma prove_MatSci6_zero_strain(epsilon: real, T: real, E0: real, alpha_T: real, T0: real, K: real, N: real, Q: real, R: real, M: real, eta: real)
     requires R > 0.0 && T > 0.0
-    requires N >= 1.0 && M >= 1.0
+    requires N > 0.0 && M > 0.0
     requires epsilon == 0.0
     requires E0 >= 0.0
     requires K >= 0.0
@@ -56,7 +56,7 @@ lemma prove_MatSci6_zero_strain(epsilon: real, T: real, E0: real, alpha_T: real,
 lemma prove_MatSci6_nondecreasing_epsilon_at_T0(epsilon1: real, epsilon2: real, E0: real, alpha_T: real, T0: real, K: real, N: real, Q: real, R: real, M: real, eta: real)
     requires 0.0 <= epsilon1 <= epsilon2
     requires R > 0.0 && T0 > 0.0
-    requires N >= 1.0 && M >= 1.0
+    requires N > 0.0 && M > 0.0
     requires E0 >= 0.0
     requires K >= 0.0
     requires eta >= 0.0

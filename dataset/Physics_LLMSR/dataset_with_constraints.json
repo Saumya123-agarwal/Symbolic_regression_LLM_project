@@ -71,7 +71,7 @@
 {
     "dataset_name": "lsr_synth_physics",
     "experiment_name": "PO5_verification_strict",
-    "target_expression": "F0*sin(t) - alpha*v^3 - omega02*(gamma*pow(abs(v), 0.33) + 1.0)*x - omega02*x",
+    "target_expression": "F0*sin(t) - alpha*v^3 - omega02*(gamma*pow(abs(v), 1.0/3.0) + 1.0)*x - omega02*x",
     "constraints": {
         "safeguards": [
             "requires alpha >= 0.0",
@@ -93,8 +93,8 @@
 {
     "dataset_name": "llm_srbench_physics",
     "experiment_name": "PO6",
-    "target_expression": "-beta*sin(v) - 2*beta*v - omega0^2*(gamma*|v|^0.33 + 1)*x - omega0^2*x^3 - omega0^2*x",
-    "lambda_expression": "lambda x, v, beta, gamma, omega0: -beta*sin(v) - 2*beta*v - (omega0**2)*(gamma*(abs(v)**0.33) + 1)*x - (omega0**2)*(x**3) - (omega0**2)*x",
+    "target_expression": "-beta*sin(v) - 2*beta*v - omega0^2*(gamma*|v|^(1/3) + 1)*x - omega0^2*x^3 - omega0^2*x",
+    "lambda_expression": "lambda x, v, beta, gamma, omega0: -beta*sin(v) - 2*beta*v - (omega0**2)*(gamma*(abs(v)**(1/3)) + 1)*x - (omega0**2)*(x**3) - (omega0**2)*x",
     "input_range": {
         "x": [
             0.0,
@@ -182,8 +182,8 @@
 {
     "dataset_name": "llm_srbench_physics",
     "experiment_name": "PO8",
-    "target_expression": "-alpha*v^3 - beta*|v|^0.33 - omega0^2*x^3",
-    "lambda_expression": "lambda x, v, alpha, beta, omega0: -alpha*(v**3) - beta*(abs(v)**0.33) - (omega0**2)*(x**3)",
+    "target_expression": "-alpha*v^3 - beta*|v|^(1/3) - omega0^2*x^3",
+    "lambda_expression": "lambda x, v, alpha, beta, omega0: -alpha*(v**3) - beta*(abs(v)**(1/3)) - (omega0**2)*(x**3)",
     "input_range": {
         "x": [
             0.0,
@@ -226,8 +226,8 @@
 {
     "dataset_name": "llm_srbench_physics",
     "experiment_name": "PO9",
-    "target_expression": "-beta*|v|^0.33 - omega0^2*x^3",
-    "lambda_expression": "lambda x, v, beta, omega0: -beta*(abs(v)**0.33) - (omega0**2)*(x**3)",
+    "target_expression": "-beta*|v|^(1/3) - omega0^2*x^3",
+    "lambda_expression": "lambda x, v, beta, omega0: -beta*(abs(v)**(1/3)) - (omega0**2)*(x**3)",
     "input_range": {
         "x": [
             0.0,
@@ -268,8 +268,8 @@
 {
     "dataset_name": "llm_srbench_physics",
     "experiment_name": "PO10",
-    "target_expression": "F0*sin(t) - mu*(1 - x^2)*v - omega0^2*(gamma*|v|^0.33 + 1)*x - omega0^2*x",
-    "lambda_expression": "lambda t, x, v, F0, mu, gamma, omega0: F0*sin(t) - mu*(1 - x**2)*v - (omega0**2)*(gamma*(abs(v)**0.33) + 1)*x - (omega0**2)*x",
+    "target_expression": "F0*sin(t) - mu*(1 - x^2)*v - omega0^2*(gamma*|v|^(1/3) + 1)*x - omega0^2*x",
+    "lambda_expression": "lambda t, x, v, F0, mu, gamma, omega0: F0*sin(t) - mu*(1 - x**2)*v - (omega0**2)*(gamma*(abs(v)**(1/3)) + 1)*x - (omega0**2)*x",
     "input_range": {
         "t": [
             0.0,
@@ -423,8 +423,8 @@
 {
     "dataset_name": "llm_srbench_physics",
     "experiment_name": "PO13",
-    "target_expression": "F0*sin(t) - alpha*v^3 - beta*|v|^0.33 - omega0^2*(gamma*t + 1)*x - omega0^2*x",
-    "lambda_expression": "lambda t, x, v, F0, alpha, beta, gamma, omega0: F0*sin(t) - alpha*(v**3) - beta*(abs(v)**0.33) - (omega0**2)*(gamma*t + 1)*x - (omega0**2)*x",
+    "target_expression": "F0*sin(t) - alpha*v^3 - beta*|v|^(1/3) - omega0^2*(gamma*t + 1)*x - omega0^2*x",
+    "lambda_expression": "lambda t, x, v, F0, alpha, beta, gamma, omega0: F0*sin(t) - alpha*(v**3) - beta*(abs(v)**(1/3)) - (omega0**2)*(gamma*t + 1)*x - (omega0**2)*x",
     "input_range": {
         "t": [
             0.0,
@@ -480,8 +480,8 @@
 {
     "dataset_name": "llm_srbench_physics",
     "experiment_name": "PO14",
-    "target_expression": "F0*sin(t) - mu*(1 - x^2)*v - omega0^2*(gamma*|v|^0.33 + 1)*x",
-    "lambda_expression": "lambda t, x, v, F0, mu, gamma, omega0: F0*sin(t) - mu*(1 - x**2)*v - (omega0**2)*(gamma*(abs(v)**0.33) + 1)*x",
+    "target_expression": "F0*sin(t) - mu*(1 - x^2)*v - omega0^2*(gamma*|v|^(1/3) + 1)*x",
+    "lambda_expression": "lambda t, x, v, F0, mu, gamma, omega0: F0*sin(t) - mu*(1 - x**2)*v - (omega0**2)*(gamma*(abs(v)**(1/3)) + 1)*x",
     "input_range": {
         "t": [
             0.0,
@@ -589,7 +589,7 @@
 {
     "dataset_name": "lsr_synth_physics",
     "experiment_name": "PO16_verification_strict",
-    "target_expression": "F0*sin(t) - omega02*(gamma*pow(abs(v), 0.33) + 1.0)*x - omega02*x - omega02*x*exp(-abs(x))",
+    "target_expression": "F0*sin(t) - omega02*(gamma*pow(abs(v), 1.0/3.0) + 1.0)*x - omega02*x - omega02*x*exp(-abs(x))",
     "constraints": {
         "safeguards": [
             "requires omega02 >= 0.0",
@@ -681,7 +681,7 @@
 {
     "dataset_name": "lsr_synth_physics",
     "experiment_name": "PO21_verification_strict",
-    "target_expression": "-alpha*v^3 - beta*log(abs(v)+1) - 2.0*beta*v - mu*(1-v^2)*v - omega02*(gamma*pow(abs(v), 0.33) + 1.0)*x",
+    "target_expression": "-alpha*v^3 - beta*log(abs(v)+1) - 2.0*beta*v - mu*(1-v^2)*v - omega02*(gamma*pow(abs(v), 1.0/3.0) + 1.0)*x",
     "constraints": {
         "safeguards": [
             "requires alpha >= 0.0",
@@ -917,8 +917,8 @@
 {
     "dataset_name": "llm_srbench_physics",
     "experiment_name": "PO29",
-    "target_expression": "-2*beta*v - omega0^2*(gamma*|v|^0.33 + 1)*x - omega0^2*x^3 - omega0^2*x",
-    "lambda_expression": "lambda x, v, beta, gamma, omega0: -2*beta*v - (omega0**2)*(gamma*(abs(v)**0.33) + 1)*x - (omega0**2)*(x**3) - (omega0**2)*x",
+    "target_expression": "-2*beta*v - omega0^2*(gamma*|v|^(1/3) + 1)*x - omega0^2*x^3 - omega0^2*x",
+    "lambda_expression": "lambda x, v, beta, gamma, omega0: -2*beta*v - (omega0**2)*(gamma*(abs(v)**(1/3)) + 1)*x - (omega0**2)*(x**3) - (omega0**2)*x",
     "input_range": {
         "x": [
             0.0,
@@ -1037,7 +1037,7 @@
 {
     "dataset_name": "lsr_synth_physics",
     "experiment_name": "PO32_verification_strict",
-    "target_expression": "-omega02*(gamma*pow(abs(v), 0.33) + 1.0)*x - omega02*x^3",
+    "target_expression": "-omega02*(gamma*pow(abs(v), 1.0/3.0) + 1.0)*x - omega02*x^3",
     "constraints": {
         "safeguards": [
             "requires omega02 >= 0.0",
@@ -1096,7 +1096,7 @@
 {
     "dataset_name": "lsr_synth_physics",
     "experiment_name": "PO35_verification_strict",
-    "target_expression": "-2.0*beta*v - mu*(1.0-v^2)*v - omega02*(gamma*pow(abs(v), 0.33) + 1.0)*x",
+    "target_expression": "-2.0*beta*v - mu*(1.0-v^2)*v - omega02*(gamma*pow(abs(v), 1.0/3.0) + 1.0)*x",
     "constraints": {
         "safeguards": [
             "requires beta >= 0.0",
@@ -1117,8 +1117,8 @@
 {
     "dataset_name": "llm_srbench_physics",
     "experiment_name": "PO36",
-    "target_expression": "F0*sin(t) - beta*sin(v) - omega0^2*(gamma*|v|^0.33 + 1)*x",
-    "lambda_expression": "lambda t, x, v, F0, beta, gamma, omega0: F0*sin(t) - beta*sin(v) - (omega0**2)*(gamma*(abs(v)**0.33) + 1)*x",
+    "target_expression": "F0*sin(t) - beta*sin(v) - omega0^2*(gamma*|v|^(1/3) + 1)*x",
+    "lambda_expression": "lambda t, x, v, F0, beta, gamma, omega0: F0*sin(t) - beta*sin(v) - (omega0**2)*(gamma*(abs(v)**(1/3)) + 1)*x",
     "input_range": {
         "t": [
             0.0,
@@ -1382,8 +1382,8 @@
 {
     "dataset_name": "llm_srbench_physics",
     "experiment_name": "PO41",
-    "target_expression": "F0*sin(t) - beta*|v|^0.33 - omega0^2*(gamma*|v|^0.33 + 1)*x - omega0^2*x^3 - omega0^2*x",
-    "lambda_expression": "lambda t, x, v, F0, beta, gamma, omega0: F0*sin(t) - beta*(abs(v)**0.33) - (omega0**2)*(gamma*(abs(v)**0.33) + 1)*x - (omega0**2)*(x**3) - (omega0**2)*x",
+    "target_expression": "F0*sin(t) - beta*|v|^(1/3) - omega0^2*(gamma*|v|^(1/3) + 1)*x - omega0^2*x^3 - omega0^2*x",
+    "lambda_expression": "lambda t, x, v, F0, beta, gamma, omega0: F0*sin(t) - beta*(abs(v)**(1/3)) - (omega0**2)*(gamma*(abs(v)**(1/3)) + 1)*x - (omega0**2)*(x**3) - (omega0**2)*x",
     "input_range": {
         "t": [
             0.0,

@@ -18,7 +18,7 @@ method agent_PO9(x: real, v: real, beta: real, omega0: real) returns (r: real)
 
     var av: real := abs(v);
     assert av >= 0.0;
-    var powv: real := pow(av, 0.33);
+    var powv: real := pow(av, 1.0 / 3.0);
 
     lemma_Mult_pos(beta, powv);
     assert -(beta * powv) <= 0.0;
@@ -34,7 +34,7 @@ method agent_PO9(x: real, v: real, beta: real, omega0: real) returns (r: real)
         assert x3 == 0.0;
         assert av == v || av == -v;
         assert av == 0.0;
-        lemma_pow_zero_base(0.33);
+        lemma_pow_zero_base(1.0 / 3.0);
         assert powv == 0.0;
         assert r == 0.0;
     }

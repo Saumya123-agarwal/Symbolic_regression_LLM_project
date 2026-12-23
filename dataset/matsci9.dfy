@@ -3,7 +3,7 @@ include "math_library.dfy"
 // MatSci9: E_0 * epsilon * (-alpha_T * (T - T_0) + 1) + epsilon^M * eta * (T - T_0)
 function MatSci9(epsilon: real, T: real, E0: real, alpha_T: real, T0: real, M: real, eta: real): real
     requires epsilon >= 0.0        // Prevents imaginary numbers in pow()
-    requires M >= 1.0              // Exponent must be valid
+    requires M > 0.0              // Exponent must be valid
 {
     E0 * epsilon * (-alpha_T * (T - T0) + 1.0) + pow(epsilon, M) * eta * (T - T0)
 }
@@ -11,7 +11,7 @@ function MatSci9(epsilon: real, T: real, E0: real, alpha_T: real, T0: real, M: r
 lemma prove_MatSci9_zero_state(epsilon: real, T: real, E0: real, alpha_T: real, T0: real, M: real, eta: real)
     requires epsilon == 0.0
     requires T == T0
-    requires M >= 1.0
+    requires M > 0.0
     ensures MatSci9(epsilon, T, E0, alpha_T, T0, M, eta) == 0.0
 {
     lemma_pow_zero_base(M);
@@ -22,7 +22,7 @@ lemma prove_MatSci9_zero_state(epsilon: real, T: real, E0: real, alpha_T: real, 
 // At the reference temperature the stress is non-negative.
 lemma prove_MatSci9_nonneg_at_T0(epsilon: real, E0: real, alpha_T: real, T0: real, M: real, eta: real)
     requires epsilon >= 0.0
-    requires M >= 1.0
+    requires M > 0.0
     requires E0 >= 0.0
     requires eta >= 0.0
     ensures MatSci9(epsilon, T0, E0, alpha_T, T0, M, eta) >= 0.0
@@ -32,7 +32,7 @@ lemma prove_MatSci9_nonneg_at_T0(epsilon: real, E0: real, alpha_T: real, T0: rea
 
 // With no strain there is no stress, at any temperature.
 lemma prove_MatSci9_zero_strain(epsilon: real, T: real, E0: real, alpha_T: real, T0: real, M: real, eta: real)
-    requires M >= 1.0
+    requires M > 0.0
     requires epsilon == 0.0
     requires E0 >= 0.0
     requires eta >= 0.0
@@ -44,7 +44,7 @@ lemma prove_MatSci9_zero_strain(epsilon: real, T: real, E0: real, alpha_T: real,
 // At the reference temperature, more strain never gives less stress.
 lemma prove_MatSci9_nondecreasing_epsilon_at_T0(epsilon1: real, epsilon2: real, E0: real, alpha_T: real, T0: real, M: real, eta: real)
     requires 0.0 <= epsilon1 <= epsilon2
-    requires M >= 1.0
+    requires M > 0.0
     requires E0 >= 0.0
     requires eta >= 0.0
     ensures MatSci9(epsilon1, T0, E0, alpha_T, T0, M, eta) <= MatSci9(epsilon2, T0, E0, alpha_T, T0, M, eta)

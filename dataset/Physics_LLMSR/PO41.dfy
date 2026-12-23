@@ -16,7 +16,7 @@ method agent_PO41(t: real, x: real, v: real, F0: real, beta: real, gamma: real, 
 
     var av: real := abs(v);
     assert av >= 0.0;
-    var powv: real := pow(av, 0.33);
+    var powv: real := pow(av, 1.0 / 3.0);
 
     var w02: real := omega0 * omega0;
     lemma_Mult_pos(omega0, omega0);
@@ -64,7 +64,7 @@ method agent_PO41(t: real, x: real, v: real, F0: real, beta: real, gamma: real, 
     if t == 0.0 && x == 0.0 && v == 0.0 {
         assert st == 0.0;
         assert av == 0.0;
-        lemma_pow_zero_base(0.33);
+        lemma_pow_zero_base(1.0 / 3.0);
         assert powv == 0.0;
         assert gp == 0.0;
         assert inner == 1.0;

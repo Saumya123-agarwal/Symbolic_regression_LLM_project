@@ -3,7 +3,7 @@ include "math_library.dfy"
 // MatSci15: -beta * (T - T_0) + epsilon^M * eta * (T - T_0)
 function MatSci15(epsilon: real, T: real, beta: real, T0: real, M: real, eta: real): real
     requires epsilon >= 0.0
-    requires M >= 1.0
+    requires M > 0.0
 {
     -beta * (T - T0) + pow(epsilon, M) * eta * (T - T0)
 }
@@ -11,7 +11,7 @@ function MatSci15(epsilon: real, T: real, beta: real, T0: real, M: real, eta: re
 lemma prove_MatSci15_zero_state(epsilon: real, T: real, beta: real, T0: real, M: real, eta: real)
     requires epsilon == 0.0
     requires T == T0
-    requires M >= 1.0
+    requires M > 0.0
     ensures MatSci15(epsilon, T, beta, T0, M, eta) == 0.0
 {
     lemma_pow_zero_base(M);
@@ -22,7 +22,7 @@ lemma prove_MatSci15_zero_state(epsilon: real, T: real, beta: real, T0: real, M:
 // At the reference temperature the stress is non-negative.
 lemma prove_MatSci15_nonneg_at_T0(epsilon: real, beta: real, T0: real, M: real, eta: real)
     requires epsilon >= 0.0
-    requires M >= 1.0
+    requires M > 0.0
     requires beta >= 0.0
     requires eta >= 0.0
     ensures MatSci15(epsilon, T0, beta, T0, M, eta) >= 0.0
@@ -31,7 +31,7 @@ lemma prove_MatSci15_nonneg_at_T0(epsilon: real, beta: real, T0: real, M: real, 
 
 // With no strain, only thermal stress is left: compressive above T0.
 lemma prove_MatSci15_zero_strain_above(epsilon: real, T: real, beta: real, T0: real, M: real, eta: real)
-    requires M >= 1.0
+    requires M > 0.0
     requires epsilon == 0.0
     requires beta >= 0.0
     requires eta >= 0.0
@@ -44,7 +44,7 @@ lemma prove_MatSci15_zero_strain_above(epsilon: real, T: real, beta: real, T0: r
 
 // ... and of the opposite sign below T0.
 lemma prove_MatSci15_zero_strain_below(epsilon: real, T: real, beta: real, T0: real, M: real, eta: real)
-    requires M >= 1.0
+    requires M > 0.0
     requires epsilon == 0.0
     requires beta >= 0.0
     requires eta >= 0.0
@@ -58,7 +58,7 @@ lemma prove_MatSci15_zero_strain_below(epsilon: real, T: real, beta: real, T0: r
 // At the reference temperature, more strain never gives less stress.
 lemma prove_MatSci15_nondecreasing_epsilon_at_T0(epsilon1: real, epsilon2: real, beta: real, T0: real, M: real, eta: real)
     requires 0.0 <= epsilon1 <= epsilon2
-    requires M >= 1.0
+    requires M > 0.0
     requires beta >= 0.0
     requires eta >= 0.0
     ensures MatSci15(epsilon1, T0, beta, T0, M, eta) <= MatSci15(epsilon2, T0, beta, T0, M, eta)

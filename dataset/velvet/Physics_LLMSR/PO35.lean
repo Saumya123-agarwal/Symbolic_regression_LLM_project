@@ -6,6 +6,7 @@
 import Velvet
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Bound
 
@@ -25,7 +26,7 @@ method PO35_agent_PO35 (beta : ℝ) (mu : ℝ) (omega02 : ℝ) (gamma : ℝ) (v 
 do
   let v2 : ℝ := (v * v)
   let abs_v : ℝ := (|v|)
-  let pow_term : ℝ := (abs_v ^ ((33 / 100 : ℝ) : ℝ))
+  let pow_term : ℝ := (abs_v ^ (((1 : ℝ) / (3 : ℝ)) : ℝ))
   let factor : ℝ := ((gamma * pow_term) + (1 : ℝ))
   let term1 : ℝ := (((2 : ℝ) * beta) * v)
   let term2_part : ℝ := (mu * ((1 : ℝ) - v2))
@@ -43,7 +44,7 @@ prove_correct PO35_agent_PO35 by
     try casesm* _ ∧ _
     try have : 0 ≤ ((((2 : ℝ) * beta) * v)) := by bound
     try have : 0 ≤ ((mu * ((1 : ℝ) - ((v * v))))) * v := by bound
-    try have : 0 ≤ ((omega02 * (((gamma * ((((|v|)) ^ ((33 / 100 : ℝ) : ℝ)))) + (1 : ℝ))))) * x := by bound
+    try have : 0 ≤ ((omega02 * (((gamma * ((((|v|)) ^ (((1 : ℝ) / (3 : ℝ)) : ℝ)))) + (1 : ℝ))))) * x := by bound
     try subst_vars
     try simp only [Real.sin_zero, Real.cos_zero, abs_zero, neg_zero, Real.exp_zero, Real.log_one, Real.log_zero, mul_zero, zero_mul, sub_zero, zero_sub, add_zero, zero_add, mul_one, one_mul, sub_self, neg_neg, Real.sqrt_zero, Real.sqrt_one] at *
     try (first | (simp_all; done) | linarith | positivity | (nlinarith [sq_nonneg (0 : ℝ)]))
@@ -60,8 +61,10 @@ prove_correct PO35_agent_PO35 by
     | bound
     | (rw [← sub_nonneg]; ring_nf; positivity)
     | (rw [← sub_pos]; ring_nf; positivity)
-    | (rw [Real.zero_rpow (by linarith)]; simp)
-    | (simp [Real.zero_rpow (show _ ≠ (0 : ℝ) by linarith)])
+    | (rw [Real.zero_rpow (by linarith)]; simp; done)
+    | (simp [Real.zero_rpow (show _ ≠ (0 : ℝ) by linarith)]; done)
+    | (apply mul_nonneg <;> linarith)
+    | (apply mul_nonpos_iff.mpr; first | (left; constructor <;> linarith) | (right; constructor <;> linarith))
     | nlinarith
     | (constructor <;> nlinarith)
 

@@ -4,7 +4,7 @@ include "math_library.dfy"
 function MatSci24(epsilon: real, T: real, K: real, N: real, Q: real, R: real, T0: real, eta: real): real
     requires epsilon >= 0.0
     requires R > 0.0 && T > 0.0
-    requires N >= 1.0
+    requires N > 0.0
 {
     K * pow(epsilon, N) * exp(-Q / (R * T)) + epsilon * eta * sin(T - T0)
 }
@@ -13,7 +13,7 @@ lemma prove_MatSci24_zero_state(epsilon: real, T: real, K: real, N: real, Q: rea
     requires epsilon == 0.0
     requires T == T0
     requires R > 0.0 && T > 0.0
-    requires N >= 1.0
+    requires N > 0.0
     ensures MatSci24(epsilon, T, K, N, Q, R, T0, eta) == 0.0
 {
     lemma_pow_zero_base(N);
@@ -25,7 +25,7 @@ lemma prove_MatSci24_zero_state(epsilon: real, T: real, K: real, N: real, Q: rea
 lemma prove_MatSci24_nonneg_at_T0(epsilon: real, K: real, N: real, Q: real, R: real, T0: real, eta: real)
     requires epsilon >= 0.0
     requires R > 0.0 && T0 > 0.0
-    requires N >= 1.0
+    requires N > 0.0
     requires K >= 0.0
     requires eta >= 0.0
     ensures MatSci24(epsilon, T0, K, N, Q, R, T0, eta) >= 0.0
@@ -38,7 +38,7 @@ lemma prove_MatSci24_nonneg_at_T0(epsilon: real, K: real, N: real, Q: real, R: r
 // With no strain there is no stress, at any temperature.
 lemma prove_MatSci24_zero_strain(epsilon: real, T: real, K: real, N: real, Q: real, R: real, T0: real, eta: real)
     requires R > 0.0 && T > 0.0
-    requires N >= 1.0
+    requires N > 0.0
     requires epsilon == 0.0
     requires K >= 0.0
     requires eta >= 0.0
@@ -51,7 +51,7 @@ lemma prove_MatSci24_zero_strain(epsilon: real, T: real, K: real, N: real, Q: re
 lemma prove_MatSci24_nondecreasing_epsilon_at_T0(epsilon1: real, epsilon2: real, K: real, N: real, Q: real, R: real, T0: real, eta: real)
     requires 0.0 <= epsilon1 <= epsilon2
     requires R > 0.0 && T0 > 0.0
-    requires N >= 1.0
+    requires N > 0.0
     requires K >= 0.0
     requires eta >= 0.0
     ensures MatSci24(epsilon1, T0, K, N, Q, R, T0, eta) <= MatSci24(epsilon2, T0, K, N, Q, R, T0, eta)

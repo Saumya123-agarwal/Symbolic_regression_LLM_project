@@ -6,6 +6,7 @@
 import Velvet
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Bound
 
@@ -15,7 +16,7 @@ noncomputable section
 method matsci15_prove_MatSci15_zero_state (epsilon : ℝ) (T : ℝ) (beta : ℝ) (T0 : ℝ) (M : ℝ) (eta : ℝ) returns (r : ℝ)
   requires h_1 : (epsilon = (0 : ℝ))
   requires h_2 : (T = T0)
-  requires h_3 : (M ≥ (1 : ℝ))
+  requires h_3 : (M > (0 : ℝ))
   ensures e_1 : (r = (0 : ℝ))
 do
   return (((-(beta)) * ((T) - (T0))) + ((((epsilon) ^ ((M) : ℝ)) * (eta)) * ((T) - (T0))))
@@ -52,7 +53,7 @@ prove_correct matsci15_prove_MatSci15_zero_state by
 
 method matsci15_prove_MatSci15_nonneg_at_T0 (epsilon : ℝ) (beta : ℝ) (T0 : ℝ) (M : ℝ) (eta : ℝ) returns (r : ℝ)
   requires h_1 : (epsilon ≥ (0 : ℝ))
-  requires h_2 : (M ≥ (1 : ℝ))
+  requires h_2 : (M > (0 : ℝ))
   requires h_3 : (beta ≥ (0 : ℝ))
   requires h_4 : (eta ≥ (0 : ℝ))
   ensures e_1 : (r ≥ (0 : ℝ))
@@ -90,7 +91,7 @@ prove_correct matsci15_prove_MatSci15_nonneg_at_T0 by
     | (constructor <;> nlinarith)
 
 method matsci15_prove_MatSci15_zero_strain_above (epsilon : ℝ) (T : ℝ) (beta : ℝ) (T0 : ℝ) (M : ℝ) (eta : ℝ) returns (r : ℝ)
-  requires h_1 : (M ≥ (1 : ℝ))
+  requires h_1 : (M > (0 : ℝ))
   requires h_2 : (epsilon = (0 : ℝ))
   requires h_3 : (beta ≥ (0 : ℝ))
   requires h_4 : (eta ≥ (0 : ℝ))
@@ -130,7 +131,7 @@ prove_correct matsci15_prove_MatSci15_zero_strain_above by
     | (constructor <;> nlinarith)
 
 method matsci15_prove_MatSci15_zero_strain_below (epsilon : ℝ) (T : ℝ) (beta : ℝ) (T0 : ℝ) (M : ℝ) (eta : ℝ) returns (r : ℝ)
-  requires h_1 : (M ≥ (1 : ℝ))
+  requires h_1 : (M > (0 : ℝ))
   requires h_2 : (epsilon = (0 : ℝ))
   requires h_3 : (beta ≥ (0 : ℝ))
   requires h_4 : (eta ≥ (0 : ℝ))
@@ -171,7 +172,7 @@ prove_correct matsci15_prove_MatSci15_zero_strain_below by
 
 method matsci15_prove_MatSci15_nondecreasing_epsilon_at_T0 (epsilon1 : ℝ) (epsilon2 : ℝ) (beta : ℝ) (T0 : ℝ) (M : ℝ) (eta : ℝ) returns (r : ℝ × ℝ)
   requires h_1 : ((0 : ℝ) ≤ epsilon1 ∧ epsilon1 ≤ epsilon2)
-  requires h_2 : (M ≥ (1 : ℝ))
+  requires h_2 : (M > (0 : ℝ))
   requires h_3 : (beta ≥ (0 : ℝ))
   requires h_4 : (eta ≥ (0 : ℝ))
   ensures e_1 : (r.1 ≤ r.2)

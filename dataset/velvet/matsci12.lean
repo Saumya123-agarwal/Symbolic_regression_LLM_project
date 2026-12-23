@@ -6,6 +6,7 @@
 import Velvet
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Bound
 
@@ -16,7 +17,7 @@ method matsci12_prove_MatSci12_zero_state (epsilon : ℝ) (T : ℝ) (K : ℝ) (N
   requires h_1 : (epsilon = (0 : ℝ))
   requires h_2 : (T = T0)
   requires h_3 : ((R > (0 : ℝ)) ∧ (T > (0 : ℝ)))
-  requires h_4 : (N ≥ (1 : ℝ))
+  requires h_4 : (N > (0 : ℝ))
   ensures e_1 : (r = (0 : ℝ))
 do
   return ((((K) * ((epsilon) ^ ((N) : ℝ))) * (Real.exp ((-(Q)) / ((R) * (T))))) + (((((epsilon) * (epsilon)) * (epsilon)) * (eta)) * ((T) - (T0))))
@@ -55,7 +56,7 @@ prove_correct matsci12_prove_MatSci12_zero_state by
 method matsci12_prove_MatSci12_nonneg_at_T0 (epsilon : ℝ) (K : ℝ) (N : ℝ) (Q : ℝ) (R : ℝ) (T0 : ℝ) (eta : ℝ) returns (r : ℝ)
   requires h_1 : (epsilon ≥ (0 : ℝ))
   requires h_2 : ((R > (0 : ℝ)) ∧ (T0 > (0 : ℝ)))
-  requires h_3 : (N ≥ (1 : ℝ))
+  requires h_3 : (N > (0 : ℝ))
   requires h_4 : (K ≥ (0 : ℝ))
   requires h_5 : (eta ≥ (0 : ℝ))
   ensures e_1 : (r ≥ (0 : ℝ))
@@ -95,7 +96,7 @@ prove_correct matsci12_prove_MatSci12_nonneg_at_T0 by
 
 method matsci12_prove_MatSci12_zero_strain (epsilon : ℝ) (T : ℝ) (K : ℝ) (N : ℝ) (Q : ℝ) (R : ℝ) (T0 : ℝ) (eta : ℝ) returns (r : ℝ)
   requires h_1 : ((R > (0 : ℝ)) ∧ (T > (0 : ℝ)))
-  requires h_2 : (N ≥ (1 : ℝ))
+  requires h_2 : (N > (0 : ℝ))
   requires h_3 : (epsilon = (0 : ℝ))
   requires h_4 : (K ≥ (0 : ℝ))
   requires h_5 : (eta ≥ (0 : ℝ))
@@ -137,7 +138,7 @@ prove_correct matsci12_prove_MatSci12_zero_strain by
 method matsci12_prove_MatSci12_nondecreasing_epsilon_at_T0 (epsilon1 : ℝ) (epsilon2 : ℝ) (K : ℝ) (N : ℝ) (Q : ℝ) (R : ℝ) (T0 : ℝ) (eta : ℝ) returns (r : ℝ × ℝ)
   requires h_1 : ((0 : ℝ) ≤ epsilon1 ∧ epsilon1 ≤ epsilon2)
   requires h_2 : ((R > (0 : ℝ)) ∧ (T0 > (0 : ℝ)))
-  requires h_3 : (N ≥ (1 : ℝ))
+  requires h_3 : (N > (0 : ℝ))
   requires h_4 : (K ≥ (0 : ℝ))
   requires h_5 : (eta ≥ (0 : ℝ))
   ensures e_1 : (r.1 ≤ r.2)

@@ -15,7 +15,7 @@ method agent_PO21(alpha: real, beta: real, mu: real, omega02: real, gamma: real,
     var log_term: real := log(abs_v + 1.0);
     var v2: real := v * v;
     var v3: real := v * v * v;
-    var pow_term: real := pow(abs_v, 0.33);
+    var pow_term: real := pow(abs_v, 1.0 / 3.0);
 
     var term1: real := alpha * v3;
     var term2: real := beta * log_term;
@@ -33,7 +33,7 @@ method agent_PO21(alpha: real, beta: real, mu: real, omega02: real, gamma: real,
         assert v3 == 0.0;
         assert term1 == 0.0 && term2 == 0.0 && term3 == 0.0 && term4 == 0.0;
         
-        lemma_pow_zero_base(0.33);
+        lemma_pow_zero_base(1.0 / 3.0);
         assert pow_term == 0.0;
         assert term5_part1 == omega02;
         

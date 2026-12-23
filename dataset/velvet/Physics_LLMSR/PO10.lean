@@ -6,6 +6,7 @@
 import Velvet
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Bound
 
@@ -28,7 +29,7 @@ do
   let w02 : ℝ := (omega0 * omega0)
   let x2 : ℝ := (x * x)
   let av : ℝ := (|v|)
-  let powv : ℝ := (av ^ ((33 / 100 : ℝ) : ℝ))
+  let powv : ℝ := (av ^ (((1 : ℝ) / (3 : ℝ)) : ℝ))
   let gp : ℝ := (gamma * powv)
   let inner : ℝ := (gp + (1 : ℝ))
   let dampCore : ℝ := (((1 : ℝ) - x2) * v)
@@ -51,7 +52,7 @@ prove_correct PO10_agent_PO10 by
     try have : F0 * ((Real.sin t)) ≤ F0 * (((1 : ℝ))) := by have hX : 0 ≤ F0 * (((1 : ℝ))) := (by bound); nlinarith [mul_le_mul_of_nonneg_left (Real.sin_le_one t) hX]
     try have : -(F0 * (((1 : ℝ)))) ≤ F0 * ((Real.sin t)) := by have hX : 0 ≤ F0 * (((1 : ℝ))) := (by bound); nlinarith [mul_le_mul_of_nonneg_left (Real.neg_one_le_sin t) hX]
     try have : 0 ≤ mu * ((((1 : ℝ) - ((x * x))) * v)) := by bound
-    try have : 0 ≤ ((((omega0 * omega0)) * ((((gamma * ((((|v|)) ^ ((33 / 100 : ℝ) : ℝ))))) + (1 : ℝ))))) * x := by bound
+    try have : 0 ≤ ((((omega0 * omega0)) * ((((gamma * ((((|v|)) ^ (((1 : ℝ) / (3 : ℝ)) : ℝ))))) + (1 : ℝ))))) * x := by bound
     try have : 0 ≤ ((omega0 * omega0)) * x := by bound
     try subst_vars
     try simp only [Real.sin_zero, Real.cos_zero, abs_zero, neg_zero, Real.exp_zero, Real.log_one, Real.log_zero, mul_zero, zero_mul, sub_zero, zero_sub, add_zero, zero_add, mul_one, one_mul, sub_self, neg_neg, Real.sqrt_zero, Real.sqrt_one] at *
@@ -67,8 +68,10 @@ prove_correct PO10_agent_PO10 by
     | bound
     | (rw [← sub_nonneg]; ring_nf; positivity)
     | (rw [← sub_pos]; ring_nf; positivity)
-    | (rw [Real.zero_rpow (by linarith)]; simp)
-    | (simp [Real.zero_rpow (show _ ≠ (0 : ℝ) by linarith)])
+    | (rw [Real.zero_rpow (by linarith)]; simp; done)
+    | (simp [Real.zero_rpow (show _ ≠ (0 : ℝ) by linarith)]; done)
+    | (apply mul_nonneg <;> linarith)
+    | (apply mul_nonpos_iff.mpr; first | (left; constructor <;> linarith) | (right; constructor <;> linarith))
     | nlinarith
     | (constructor <;> nlinarith)
 

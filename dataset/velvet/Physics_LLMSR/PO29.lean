@@ -6,6 +6,7 @@
 import Velvet
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Bound
 
@@ -25,7 +26,7 @@ do
   let twoBeta : ℝ := ((2 : ℝ) * beta)
   let w02 : ℝ := (omega0 * omega0)
   let av : ℝ := (|v|)
-  let powv : ℝ := (av ^ ((33 / 100 : ℝ) : ℝ))
+  let powv : ℝ := (av ^ (((1 : ℝ) / (3 : ℝ)) : ℝ))
   let gp : ℝ := (gamma * powv)
   let inner : ℝ := (gp + (1 : ℝ))
   let wi : ℝ := (w02 * inner)
@@ -41,7 +42,7 @@ prove_correct PO29_agent_PO29 by
     try intro hc
     try casesm* _ ∧ _
     try have : 0 ≤ ((((2 : ℝ) * beta)) * v) := by bound
-    try have : 0 ≤ ((((omega0 * omega0)) * ((((gamma * ((((|v|)) ^ ((33 / 100 : ℝ) : ℝ))))) + (1 : ℝ))))) * x := by bound
+    try have : 0 ≤ ((((omega0 * omega0)) * ((((gamma * ((((|v|)) ^ (((1 : ℝ) / (3 : ℝ)) : ℝ))))) + (1 : ℝ))))) * x := by bound
     try have : 0 ≤ ((omega0 * omega0)) * ((((x * x)) * x)) := by bound
     try have : 0 ≤ ((omega0 * omega0)) * x := by bound
     try subst_vars
@@ -58,8 +59,10 @@ prove_correct PO29_agent_PO29 by
     | bound
     | (rw [← sub_nonneg]; ring_nf; positivity)
     | (rw [← sub_pos]; ring_nf; positivity)
-    | (rw [Real.zero_rpow (by linarith)]; simp)
-    | (simp [Real.zero_rpow (show _ ≠ (0 : ℝ) by linarith)])
+    | (rw [Real.zero_rpow (by linarith)]; simp; done)
+    | (simp [Real.zero_rpow (show _ ≠ (0 : ℝ) by linarith)]; done)
+    | (apply mul_nonneg <;> linarith)
+    | (apply mul_nonpos_iff.mpr; first | (left; constructor <;> linarith) | (right; constructor <;> linarith))
     | nlinarith
     | (constructor <;> nlinarith)
 

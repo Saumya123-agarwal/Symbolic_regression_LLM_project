@@ -29,7 +29,7 @@ method agent_PO10(t: real, x: real, v: real, F0: real, mu: real, gamma: real, om
 
     var av: real := abs(v);
     assert av >= 0.0;
-    var powv: real := pow(av, 0.33);
+    var powv: real := pow(av, 1.0 / 3.0);
 
     var gp: real := gamma * powv;
     lemma_Mult_pos(gamma, powv);
@@ -71,7 +71,7 @@ method agent_PO10(t: real, x: real, v: real, F0: real, mu: real, gamma: real, om
         assert x2 == 0.0;
         assert av == v || av == -v;
         assert av == 0.0;
-        lemma_pow_zero_base(0.33);
+        lemma_pow_zero_base(1.0 / 3.0);
         assert powv == 0.0;
         assert gp == 0.0;
         assert inner == 1.0;

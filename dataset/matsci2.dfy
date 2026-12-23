@@ -3,7 +3,7 @@ include "math_library.dfy"
 // MatSci2: H * epsilon^3 + K * epsilon^N * exp(-Q / (R * T)) + epsilon * eta * sin(T - T_0)
 function MatSci2(epsilon: real, T: real, H: real, K: real, N: real, Q: real, R: real, T0: real, eta: real): real
     requires epsilon >= 0.0        // FIX: Pow base must be non-negative
-    requires N >= 1.0              // FIX: Pow exponent constraint
+    requires N > 0.0              // FIX: Pow exponent constraint
     requires R > 0.0 && T > 0.0    // Prevent division by zero
 {
     H * (epsilon * epsilon * epsilon) + K * pow(epsilon, N) * exp(-Q / (R * T)) + epsilon * eta * sin(T - T0)
@@ -13,7 +13,7 @@ lemma prove_MatSci2_zero_state(epsilon: real, T: real, H: real, K: real, N: real
     requires epsilon == 0.0
     requires T == T0
     requires R > 0.0 && T > 0.0
-    requires N >= 1.0 
+    requires N > 0.0 
     ensures MatSci2(epsilon, T, H, K, N, Q, R, T0, eta) == 0.0
 {
     lemma_pow_zero_base(N);
@@ -24,7 +24,7 @@ lemma prove_MatSci2_zero_state(epsilon: real, T: real, H: real, K: real, N: real
 // At the reference temperature the stress is non-negative.
 lemma prove_MatSci2_nonneg_at_T0(epsilon: real, H: real, K: real, N: real, Q: real, R: real, T0: real, eta: real)
     requires epsilon >= 0.0
-    requires N >= 1.0
+    requires N > 0.0
     requires R > 0.0 && T0 > 0.0
     requires H >= 0.0
     requires K >= 0.0
@@ -40,7 +40,7 @@ lemma prove_MatSci2_nonneg_at_T0(epsilon: real, H: real, K: real, N: real, Q: re
 
 // With no strain there is no stress, at any temperature.
 lemma prove_MatSci2_zero_strain(epsilon: real, T: real, H: real, K: real, N: real, Q: real, R: real, T0: real, eta: real)
-    requires N >= 1.0
+    requires N > 0.0
     requires R > 0.0 && T > 0.0
     requires epsilon == 0.0
     requires H >= 0.0
@@ -54,7 +54,7 @@ lemma prove_MatSci2_zero_strain(epsilon: real, T: real, H: real, K: real, N: rea
 // At the reference temperature, more strain never gives less stress.
 lemma prove_MatSci2_nondecreasing_epsilon_at_T0(epsilon1: real, epsilon2: real, H: real, K: real, N: real, Q: real, R: real, T0: real, eta: real)
     requires 0.0 <= epsilon1 <= epsilon2
-    requires N >= 1.0
+    requires N > 0.0
     requires R > 0.0 && T0 > 0.0
     requires H >= 0.0
     requires K >= 0.0

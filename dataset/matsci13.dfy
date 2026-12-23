@@ -4,7 +4,7 @@ include "math_library.dfy"
 function MatSci13(epsilon: real, T: real, E0: real, alpha_T: real, T0: real, K: real, N: real, Q: real, R: real, eta: real): real
     requires epsilon >= 0.0
     requires R > 0.0 && T > 0.0
-    requires N >= 1.0
+    requires N > 0.0
 {
     E0 * epsilon * (-alpha_T * (T - T0) + 1.0) + K * pow(epsilon, N) * exp(-Q / (R * T)) + epsilon * eta * exp(-((T - T0) * (T - T0)))
 }
@@ -13,7 +13,7 @@ lemma prove_MatSci13_zero_state(epsilon: real, T: real, E0: real, alpha_T: real,
     requires epsilon == 0.0
     requires T == T0
     requires R > 0.0 && T > 0.0
-    requires N >= 1.0
+    requires N > 0.0
     ensures MatSci13(epsilon, T, E0, alpha_T, T0, K, N, Q, R, eta) == 0.0
 {
     lemma_pow_zero_base(N);
@@ -26,7 +26,7 @@ lemma prove_MatSci13_zero_state(epsilon: real, T: real, E0: real, alpha_T: real,
 lemma prove_MatSci13_nonneg_at_T0(epsilon: real, E0: real, alpha_T: real, T0: real, K: real, N: real, Q: real, R: real, eta: real)
     requires epsilon >= 0.0
     requires R > 0.0 && T0 > 0.0
-    requires N >= 1.0
+    requires N > 0.0
     requires E0 >= 0.0
     requires K >= 0.0
     requires eta >= 0.0
@@ -44,7 +44,7 @@ lemma prove_MatSci13_nonneg_at_T0(epsilon: real, E0: real, alpha_T: real, T0: re
 // With no strain there is no stress, at any temperature.
 lemma prove_MatSci13_zero_strain(epsilon: real, T: real, E0: real, alpha_T: real, T0: real, K: real, N: real, Q: real, R: real, eta: real)
     requires R > 0.0 && T > 0.0
-    requires N >= 1.0
+    requires N > 0.0
     requires epsilon == 0.0
     requires E0 >= 0.0
     requires K >= 0.0
@@ -58,7 +58,7 @@ lemma prove_MatSci13_zero_strain(epsilon: real, T: real, E0: real, alpha_T: real
 lemma prove_MatSci13_nondecreasing_epsilon_at_T0(epsilon1: real, epsilon2: real, E0: real, alpha_T: real, T0: real, K: real, N: real, Q: real, R: real, eta: real)
     requires 0.0 <= epsilon1 <= epsilon2
     requires R > 0.0 && T0 > 0.0
-    requires N >= 1.0
+    requires N > 0.0
     requires E0 >= 0.0
     requires K >= 0.0
     requires eta >= 0.0

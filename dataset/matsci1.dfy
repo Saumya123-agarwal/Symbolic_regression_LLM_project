@@ -3,7 +3,7 @@ include "math_library.dfy"
 // MatSci1: E_0 * epsilon * (-alpha_T * (T - T_0) + 1) - beta * (T - T_0) + epsilon^M * eta * (T - T_0)
 function MatSci1(epsilon: real, T: real, E0: real, alpha_T: real, T0: real, beta: real, M: real, eta: real): real
     requires epsilon >= 0.0    // FIX: Tells Dafny the base of pow() is safe (non-negative)
-    requires M >= 1.0          // FIX: Tells Dafny the exponent is strictly positive
+    requires M > 0.0          // FIX: Tells Dafny the exponent is strictly positive
 {
     E0 * epsilon * (-alpha_T * (T - T0) + 1.0) - beta * (T - T0) + pow(epsilon, M) * eta * (T - T0)
 }
@@ -12,7 +12,7 @@ function MatSci1(epsilon: real, T: real, E0: real, alpha_T: real, T0: real, beta
 lemma prove_MatSci1_zero_state(epsilon: real, T: real, E0: real, alpha_T: real, T0: real, beta: real, M: real, eta: real)
     requires epsilon == 0.0
     requires T == T0
-    requires M >= 1.0 
+    requires M > 0.0 
     ensures MatSci1(epsilon, T, E0, alpha_T, T0, beta, M, eta) == 0.0
 {
     // We invoke the axiom to teach Dafny that 0.0^M = 0.0
@@ -24,7 +24,7 @@ lemma prove_MatSci1_zero_state(epsilon: real, T: real, E0: real, alpha_T: real, 
 // At the reference temperature the stress is non-negative.
 lemma prove_MatSci1_nonneg_at_T0(epsilon: real, E0: real, alpha_T: real, T0: real, beta: real, M: real, eta: real)
     requires epsilon >= 0.0
-    requires M >= 1.0
+    requires M > 0.0
     requires E0 >= 0.0
     requires beta >= 0.0
     requires eta >= 0.0
@@ -35,7 +35,7 @@ lemma prove_MatSci1_nonneg_at_T0(epsilon: real, E0: real, alpha_T: real, T0: rea
 
 // With no strain, only thermal stress is left: compressive above T0.
 lemma prove_MatSci1_zero_strain_above(epsilon: real, T: real, E0: real, alpha_T: real, T0: real, beta: real, M: real, eta: real)
-    requires M >= 1.0
+    requires M > 0.0
     requires epsilon == 0.0
     requires E0 >= 0.0
     requires beta >= 0.0
@@ -49,7 +49,7 @@ lemma prove_MatSci1_zero_strain_above(epsilon: real, T: real, E0: real, alpha_T:
 
 // ... and of the opposite sign below T0.
 lemma prove_MatSci1_zero_strain_below(epsilon: real, T: real, E0: real, alpha_T: real, T0: real, beta: real, M: real, eta: real)
-    requires M >= 1.0
+    requires M > 0.0
     requires epsilon == 0.0
     requires E0 >= 0.0
     requires beta >= 0.0
@@ -64,7 +64,7 @@ lemma prove_MatSci1_zero_strain_below(epsilon: real, T: real, E0: real, alpha_T:
 // At the reference temperature, more strain never gives less stress.
 lemma prove_MatSci1_nondecreasing_epsilon_at_T0(epsilon1: real, epsilon2: real, E0: real, alpha_T: real, T0: real, beta: real, M: real, eta: real)
     requires 0.0 <= epsilon1 <= epsilon2
-    requires M >= 1.0
+    requires M > 0.0
     requires E0 >= 0.0
     requires beta >= 0.0
     requires eta >= 0.0

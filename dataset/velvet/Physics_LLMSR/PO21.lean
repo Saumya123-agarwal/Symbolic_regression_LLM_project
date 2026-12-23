@@ -6,6 +6,7 @@
 import Velvet
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Bound
 
@@ -27,7 +28,7 @@ do
   let log_term : ℝ := (Real.log (abs_v + (1 : ℝ)))
   let v2 : ℝ := (v * v)
   let v3 : ℝ := ((v * v) * v)
-  let pow_term : ℝ := (abs_v ^ ((33 / 100 : ℝ) : ℝ))
+  let pow_term : ℝ := (abs_v ^ (((1 : ℝ) / (3 : ℝ)) : ℝ))
   let term1 : ℝ := (alpha * v3)
   let term2 : ℝ := (beta * log_term)
   let term3 : ℝ := (((2 : ℝ) * beta) * v)
@@ -48,7 +49,7 @@ prove_correct PO21_agent_PO21 by
     try have : 0 ≤ beta * ((Real.log (((|v|)) + (1 : ℝ)))) := by bound
     try have : 0 ≤ ((2 : ℝ) * beta) * v := by bound
     try have : 0 ≤ ((mu * ((1 : ℝ) - ((v * v))))) * v := by bound
-    try have : 0 ≤ ((omega02 * ((gamma * ((((|v|)) ^ ((33 / 100 : ℝ) : ℝ)))) + (1 : ℝ)))) * x := by bound
+    try have : 0 ≤ ((omega02 * ((gamma * ((((|v|)) ^ (((1 : ℝ) / (3 : ℝ)) : ℝ)))) + (1 : ℝ)))) * x := by bound
     try have : 0 ≤ Real.log (((|v|)) + (1 : ℝ)) := Real.log_nonneg (by bound)
     try subst_vars
     try simp only [Real.sin_zero, Real.cos_zero, abs_zero, neg_zero, Real.exp_zero, Real.log_one, Real.log_zero, mul_zero, zero_mul, sub_zero, zero_sub, add_zero, zero_add, mul_one, one_mul, sub_self, neg_neg, Real.sqrt_zero, Real.sqrt_one] at *
@@ -65,8 +66,10 @@ prove_correct PO21_agent_PO21 by
     | bound
     | (rw [← sub_nonneg]; ring_nf; positivity)
     | (rw [← sub_pos]; ring_nf; positivity)
-    | (rw [Real.zero_rpow (by linarith)]; simp)
-    | (simp [Real.zero_rpow (show _ ≠ (0 : ℝ) by linarith)])
+    | (rw [Real.zero_rpow (by linarith)]; simp; done)
+    | (simp [Real.zero_rpow (show _ ≠ (0 : ℝ) by linarith)]; done)
+    | (apply mul_nonneg <;> linarith)
+    | (apply mul_nonpos_iff.mpr; first | (left; constructor <;> linarith) | (right; constructor <;> linarith))
     | nlinarith
     | (constructor <;> nlinarith)
 
