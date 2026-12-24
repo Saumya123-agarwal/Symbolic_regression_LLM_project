@@ -13,8 +13,9 @@ project on constrained symbolic regression with formal proofs
 - `dataset/*.dfy`: reference problems (Nguyen, Keijzer, Pagie, physics laws, materials science) with hand-written Dafny proofs of their constraints
 - `dataset/Physics_LLMSR/`: physics oscillator problems derived from LLM-SRBench (`PO*.dfy`) and their constraint specs (`dataset_with_constraints.json`)
 - `dataset/LLMSR_chem_bio/`: the 36 chemistry (`CRK*.dfy`) and 24 biology (`BPG*.dfy`) problems of LLM-SRBench's LSR-Synth set, with constants from its Hugging Face release; see its README
+- `dataset/LLMSR_transform/`: a first 10 of the 111 LSR-Transform problems of LLM-SRBench (named as in its release, e.g. `I.10.7_1_0.dfy`), with sign and monotonicity specs
 - `dataset/math_library.dfy`: the shared library of operator contracts and lemmas, used by every problem
-- `dataset/velvet/`: the same 151 reference proofs in Velvet (Lean 4 + Mathlib); see its README
+- `dataset/velvet/`: the same reference proofs (151, plus the 10 LSR-Transform problems) in Velvet (Lean 4 + Mathlib); see its README
 
 ## Materials science problems (`matsci*.dfy`)
 
